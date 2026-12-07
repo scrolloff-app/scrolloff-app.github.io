@@ -153,6 +153,7 @@
       if (!(v instanceof HTMLVideoElement)) return;
       if (k === i) { v.currentTime = 0; if (fxVisible && !reduce) v.play().catch(() => {}); } else v.pause();
     });
+    if (window.__fxTilt) window.__fxTilt(i === 2);
     if (motion) setTimeout(() => ScrollTrigger.refresh(), 650);
   }
   $$('.fx-item').forEach((b) => b.addEventListener('click', () => { if (!b.closest('.fx-row').classList.contains('open')) fxSelect(Number(b.dataset.fx)); }));
@@ -247,12 +248,30 @@
     heroEl.style.setProperty('--mx', (e.clientX - r.left) + 'px'); heroEl.style.setProperty('--my', (e.clientY - r.top) + 'px');
   });
 
-  // --- El móvil de Funciones se inclina hacia el cursor ---
+  // --- El móvil de Funciones: inclinado en 3D (como un mockup); recto solo en la demostración (Xcapes) ---
   const stageEl = $('.fx-stage'), phoneEl = $('.fx-stage .phone');
-  if (fine && stageEl && phoneEl) {
-    const rx = gsap.quickTo(phoneEl, 'rotationX', { duration: 0.7, ease: 'power3.out' }), ry = gsap.quickTo(phoneEl, 'rotationY', { duration: 0.7, ease: 'power3.out' });
-    stageEl.addEventListener('pointermove', (e) => { const r = stageEl.getBoundingClientRect(); ry(((e.clientX - r.left) / r.width - 0.5) * 22); rx(-((e.clientY - r.top) / r.height - 0.5) * 16); });
-    stageEl.addEventListener('pointerleave', () => { rx(0); ry(0); });
+  if (stageEl && phoneEl) {
+    const narrow = () => matchMedia('(max-width: 860px)').matches;
+    const base = () => (narrow() ? { x: 3, y: 14, z: -2 } : { x: 5, y: 22, z: -4 });
+    let flat = false, mx = 0, my = 0;
+    gsap.set(phoneEl, { transformPerspective: 1800, transformOrigin: '50% 50%' });
+    const apply = (d = 0.9) => {
+      const b0 = base();
+      gsap.to(phoneEl, flat
+        ? { rotationX: 0, rotationY: 0, rotationZ: 0, duration: d, ease: 'expo.out', overwrite: 'auto' }
+        : { rotationX: b0.x + my, rotationY: b0.y + mx, rotationZ: b0.z, duration: d, ease: 'power3.out', overwrite: 'auto' });
+    };
+    window.__fxTilt = (isDemo) => { flat = isDemo; mx = 0; my = 0; apply(1.1); };
+    apply(0);
+    if (fine) {
+      stageEl.addEventListener('pointermove', (e) => {
+        if (flat) return;
+        const r = stageEl.getBoundingClientRect();
+        mx = ((e.clientX - r.left) / r.width - 0.5) * 12; my = -((e.clientY - r.top) / r.height - 0.5) * 9;
+        apply(0.7);
+      });
+      stageEl.addEventListener('pointerleave', () => { mx = 0; my = 0; apply(1); });
+    }
   }
 
   // --- Foto: se descubre desde abajo al llegar ---
