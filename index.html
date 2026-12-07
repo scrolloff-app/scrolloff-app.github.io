@@ -4,32 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-itunes-app" content="app-id=6831765655">
-<title data-i18n="meta.title">scrolloff — recupera el teu temps</title>
-<meta name="description" data-i18n-attr="content:meta.desc" content="ScrollOff t’ajuda a recuperar el teu temps amb Xcapes, Focus i rutines. Disponible per a iPhone. Android, molt aviat.">
+<title data-i18n="meta.title">scrolloff — recupera tu tiempo</title>
+<meta name="description" data-i18n-attr="content:meta.desc" content="scrolloff te para un segundo antes de abrir TikTok, Instagram o YouTube. Disponible para iPhone. Android, muy pronto.">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="scrolloff">
-<meta property="og:title" data-i18n-attr="content:meta.title" content="scrolloff — recupera el teu temps">
-<meta property="og:description" data-i18n-attr="content:meta.desc" content="ScrollOff t’ajuda a recuperar el teu temps amb Xcapes, Focus i rutines. Disponible per a iPhone. Android, molt aviat.">
+<meta property="og:title" content="scrolloff — recupera tu tiempo">
+<meta property="og:description" content="Una pausa antes del scroll. scrolloff te para un segundo antes de abrir TikTok, Instagram o YouTube.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" data-i18n-attr="content:meta.title" content="scrolloff — recupera el teu temps">
-<meta name="twitter:description" data-i18n-attr="content:meta.desc" content="ScrollOff t’ajuda a recuperar el teu temps amb Xcapes, Focus i rutines. Disponible per a iPhone. Android, molt aviat.">
-<meta name="twitter:image" content="https://scrolloff-app.github.io/img/home.jpg">
 <meta property="og:image" content="https://scrolloff-app.github.io/img/home.jpg">
 <meta property="og:url" content="https://scrolloff-app.github.io/">
 <link rel="canonical" href="https://scrolloff-app.github.io/">
-<link rel="alternate" hreflang="ca" href="https://scrolloff-app.github.io/?lang=ca">
-<link rel="alternate" hreflang="es" href="https://scrolloff-app.github.io/?lang=es">
-<link rel="alternate" hreflang="en" href="https://scrolloff-app.github.io/?lang=en">
-<link rel="alternate" hreflang="x-default" href="https://scrolloff-app.github.io/">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://scrolloff-app.github.io/#website","url":"https://scrolloff-app.github.io/","name":"scrolloff","alternateName":["ScrollOff","Scroll Off"],"inLanguage":["ca","es","en"]},{"@type":"MobileApplication","name":"scrolloff","alternateName":["ScrollOff","Scroll Off"],"url":"https://scrolloff-app.github.io/","image":"https://scrolloff-app.github.io/img/home.jpg","operatingSystem":"iOS","downloadUrl":"https://apps.apple.com/es/app/scrolloff/id6831765655","applicationCategory":"LifestyleApplication","description":"scrolloff te para un segundo antes de abrir TikTok, Instagram o YouTube: una pausa para respirar y decidir tú. Gratis, en catalán, castellano e inglés.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"David Meller"}}]}</script>
-<meta name="theme-color" content="#0b0b0c">
+<meta name="theme-color" content="#0E0E0F">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="/img/favicon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/public-sans-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/public-sans-extrabold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800;900&family=Open+Sans:wght@300;400;800&display=swap">
 <link rel="stylesheet" href="styles.css">
+<script>
+  // El logo es forma dins del hero (4 s) i la pàgina no es pot moure fins que acaba.
+  (function () {
+    try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) { return; }
+    var html = document.documentElement;
+    html.classList.add('has-intro');
+    window.__introEnd = setTimeout(function () { html.classList.remove('has-intro'); }, 4600);
+  })();
+</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="goldG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFEDB3"/><stop offset=".45" stop-color="#EDBE45"/><stop offset="1" stop-color="#C98F26"/></linearGradient></defs></svg>
@@ -41,21 +44,23 @@
     <img src="img/mark.png" alt="" width="26" height="26">
     <span>scroll<b>off</b></span>
   </a>
-  <nav class="top-links" aria-label="Seccions" data-i18n-attr="aria-label:nav.label">
+  <nav class="top-links" aria-label="Seccions">
     <a href="#com-funciona" data-i18n="nav.how">Com funciona</a>
   </nav>
   <div class="langs" role="group" aria-label="Idioma / Language">
-    <button type="button" data-lang="ca" lang="ca" aria-label="CA — Català" aria-pressed="true">CA</button>
-    <button type="button" data-lang="es" lang="es" aria-label="ES — Español" aria-pressed="false">ES</button>
-    <button type="button" data-lang="en" lang="en" aria-label="EN — English" aria-pressed="false">EN</button>
+    <button type="button" data-lang="ca" aria-pressed="true">CA</button>
+    <button type="button" data-lang="es" aria-pressed="false">ES</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
   </div>
   <a class="btn btn-sm" href="https://apps.apple.com/es/app/scrolloff/id6831765655" data-i18n="nav.try">Descarrega</a>
 </header>
 
 <main id="main">
-<section class="hero hero-pieces" aria-labelledby="hero-title">
- <div class="hero-copy" data-hero-copy>
-  <div class="logo-intro" data-logo-intro>    <svg class="hero-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+
+<!-- 1. Hero: el logo es forma sol (4 s) i després apareix el titular, tot centrat -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-copy" data-hero-copy>
+    <svg class="hero-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="ig-l" x1="0" x2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#B9B8B4"/></linearGradient>
         <linearGradient id="ig-r" x1="0" x2="1"><stop offset="0" stop-color="#B9B8B4"/><stop offset="1" stop-color="#6A6A6E"/></linearGradient>
@@ -63,70 +68,129 @@
       <circle class="im-c" cx="50" cy="50" r="47.4"/>
       <path class="im-r" d="M66 8.5 Q69.9 43.77 92 50 Q69.9 56.23 66 91.5 Q59.5 60.38 40 50 Q59.5 39.63 66 8.5Z" fill="url(#ig-r)"/>
       <path class="im-l" d="M34 8.5 Q40.5 39.63 60 50 Q40.5 60.38 34 91.5 Q30.1 56.23 8 50 Q30.1 43.77 34 8.5Z" fill="url(#ig-l)"/>
-    </svg><button type="button" class="intro-skip" data-intro-skip data-i18n="intro.skip" hidden>Salta l’animació</button></div>
-  <h1 data-i18n="hero.h1b" id="hero-title" class="hero-title">El teu temps torna a ser teu.</h1>
-  <p data-i18n="hero.p" class="hero-p">ScrollOff t’ajuda a posar límits al mòbil amb Xcapes, Focus i rutines. Disponible per a iPhone.</p>
-  <div class="hero-actions"><a class="btn" href="https://apps.apple.com/es/app/scrolloff/id6831765655" data-i18n="hero.cta">Descarrega a l’iPhone</a><a class="text-link" href="#com-funciona" data-i18n="hero.link">Mira com funciona</a></div>
-  <div class="store-status" data-i18n-attr="aria-label:store.label" aria-label="Disponibilitat"><p data-i18n="store.ios">iPhone · Disponible a l’App Store</p><p data-i18n="store.android">Android · Molt aviat</p></div>
- </div>
- <div class="hero-composition" data-hero-pieces>
-  <figure class="fragment fragment-ring"><img src="img/app-inicio.webp" width="900" height="1952" alt="Detall real de l’anell de productivitat de ScrollOff" data-i18n-alt="alt.fragment.ring" fetchpriority="high"></figure>
-  <figure class="fragment fragment-apps"><img src="img/app-uso.webp" width="900" height="1952" alt="Detall real de TikTok i Instagram amb el seu temps d’ús" data-i18n-alt="alt.fragment.apps" fetchpriority="high"></figure>
-  <figure class="fragment fragment-challenge"><img src="img/app-rutinas.webp" width="900" height="1952" alt="Targetes reals de reptes de 24 hores i 7 dies" data-i18n-alt="alt.fragment.challenge" fetchpriority="high"></figure>
- </div>
+    </svg>
+    <p class="kicker hero-in" data-i18n="hero.kicker">Ja disponible per a iPhone</p>
+    <h1 id="hero-title" class="hero-title hero-in" data-i18n="hero.h1b">El teu temps torna a ser teu.</h1>
+    <p class="hero-p hero-in" data-i18n="hero.p">Protegeix la teva atenció, concentra’t i mira com recuperes el dia.</p>
+    <div class="hero-actions hero-in">
+      <a class="btn" href="https://apps.apple.com/es/app/scrolloff/id6831765655" data-magnetic data-i18n="hero.cta">Descarrega a l’iPhone</a>
+      <a class="text-link" href="#com-funciona" data-i18n="hero.link">Mira com funciona</a>
+    </div>
+  </div>
+  <a class="scroll-cue hero-in" href="#say" aria-hidden="true" tabindex="-1"><span data-i18n="hero.scroll">Baixa</span><i></i></a>
 </section>
 
-<section class="how walkthrough" id="com-funciona" aria-labelledby="how-title">
- <div class="how-head"><h2 data-i18n="walk.h" id="how-title" class="h2" data-split>Menys scroll. Més decisió.</h2></div>
- <div class="walk-grid">
-  <div class="feature-steps"><article class="feature-step" id="funcio-1" data-feature="0">
-  <div class="feature-copy"><h3 data-i18n="walk.1.h" >El teu temps, a la vista.</h3><p data-i18n="walk.1.p" >L’anell de productivitat i la classificació d’apps t’ajuden a veure on va el teu temps.</p><figure class="usage-detail fragment"><img src="img/app-uso.webp" width="900" height="1952" alt="Classificació de les apps segons el temps d’ús" data-i18n-alt="alt.uso.iphone" loading="lazy"></figure></div>
-  <figure class="feature-inline phone"><img src="img/app-inicio.webp" width="900" height="1952" alt="Inici amb anell de productivitat i calendari" data-i18n-alt="alt.inicio.iphone" loading="lazy"></figure>
-</article>
-<article class="feature-step" id="funcio-2" data-feature="1">
-  <div class="feature-copy"><h3 data-i18n="walk.2.h" >Un Focus per a cada moment.</h3><p data-i18n="walk.2.p" >Tria un perfil per estudiar, entrenar o concentrar-te. Decideix la durada i les apps que bloqueges.</p></div>
-  <figure class="feature-inline phone"><img src="img/app-focus.webp" width="900" height="1952" alt="Focus amb perfils per concentrar-se" data-i18n-alt="alt.focus.iphone" loading="lazy"></figure>
-</article>
-<article class="feature-step" id="funcio-3" data-feature="2">
-  <div class="feature-copy"><h3 data-i18n="walk.3.h" >Posa-hi un límit.</h3><p data-i18n="walk.3.p" >Configura límits diaris i decideix quant de temps vols entrar a les apps que et distreuen.</p></div>
-  <figure class="feature-inline phone"><img src="img/app-xcapes.webp" width="900" height="1952" alt="Xcapes amb límits diaris i temps d’accés" data-i18n-alt="alt.xcapes.iphone" loading="lazy"></figure>
-</article>
-<article class="feature-step" id="funcio-4" data-feature="3">
-  <div class="feature-copy"><h3 data-i18n="walk.4.h" >De 24 hores a 30 dies.</h3><p data-i18n="walk.4.p" >Tria les apps i un repte de 24 hores, 7, 21 o 30 dies. També pots programar rutines.</p></div>
-  <figure class="feature-inline phone"><img src="img/app-rutinas.webp" width="900" height="1952" alt="Rutines i reptes de 24 hores a 30 dies" data-i18n-alt="alt.rutinas.iphone" loading="lazy"></figure>
-</article>
-<article class="feature-step" id="funcio-5" data-feature="4">
-  <div class="feature-copy"><h3 data-i18n="walk.5.h" >Mantén el compromís.</h3><p data-i18n="walk.5.p" >Amb el mode estricte, el bloqueig no es pot acabar abans d’hora.</p></div>
-  <figure class="feature-inline phone"><img src="img/app-focus.webp" width="900" height="1952" alt="Focus amb perfils per concentrar-se" data-i18n-alt="alt.focus.iphone" loading="lazy"></figure>
-</article>
-<article class="feature-step" id="funcio-6" data-feature="5">
-  <div class="feature-copy"><h3 data-i18n="walk.6.h" >Una pausa abans d’entrar.</h3><p data-i18n="walk.6.p" >Xcapes et dona un moment per pensar, amb una frase i una espera abans d’entrar.</p></div>
-  <figure class="feature-inline phone"><img src="img/app-pausa.webp" width="900" height="1950" alt="Pantalla de pausa de ScrollOff abans d’entrar en una app" data-i18n-alt="alt.pausa.android" loading="lazy"></figure>
-</article></div>
-  <div class="walk-sticky" aria-hidden="true"><div class="phone walk-phone"><div class="phone-screen"><img class="walk-shot on" data-feature-shot="0" src="img/app-inicio.webp" width="900" height="1952" alt="" loading="lazy" ><img class="walk-shot" data-feature-shot="1" src="img/app-focus.webp" width="900" height="1952" alt="" loading="lazy" hidden><img class="walk-shot" data-feature-shot="2" src="img/app-xcapes.webp" width="900" height="1952" alt="" loading="lazy" hidden><img class="walk-shot" data-feature-shot="3" src="img/app-rutinas.webp" width="900" height="1952" alt="" loading="lazy" hidden><img class="walk-shot" data-feature-shot="4" src="img/app-focus.webp" width="900" height="1952" alt="" loading="lazy" hidden><img class="walk-shot" data-feature-shot="5" src="img/app-pausa.webp" width="900" height="1950" alt="" loading="lazy" hidden></div></div></div>
- </div>
+<section class="store-status" aria-label="Disponibilitat">
+  <p data-i18n="store.ios">iPhone · Disponible a l’App Store</p>
+  <p data-i18n="store.android">Android · Molt aviat</p>
 </section>
 
-<section class="origin" id="per-que" aria-labelledby="origin-title">
- <div class="origin-head"><h2 data-i18n="story.h" id="origin-title" class="h2" data-split>Del problema a la pausa.</h2><p data-i18n="story.intro" >Soc en David, estudiant. Vull que el mòbil deixi espai per estudiar, descansar i viure.</p></div>
- <div class="story-track" data-story-track><div class="story-rail" aria-hidden="true"><span data-story-dot></span></div>
-  <article class="story-chapter"><h3 data-i18n="story.problem.h" >El problema</h3><p data-i18n="story.problem.p" >Cinc hores al dia semblen només una part de la tarda. Sumades durant un any, són uns 76 dies sencers.</p>
-   <p class="story-equation"><span>5 h</span><span class="equation-arrow" aria-hidden="true">→</span><span data-i18n="story.days">76 dies</span></p>
-   <p data-i18n="story.math" class="story-math">5 h al dia × 365 ÷ 24 ≈ 76 dies l’any.</p>
-  </article>
-  <article class="story-chapter"><h3 data-i18n="story.solution.h" >La meva proposta</h3><p data-i18n="story.solution.p" >Amb ScrollOff vull fer més fàcil aquesta decisió: veure el temps, posar-hi límits i tenir una pausa abans d’entrar. El que facis després és teu.</p></article>
- </div>
+<!-- 2. La frase que s'il·lumina paraula a paraula -->
+<section class="say" id="say" aria-label="ScrollOff">
+  <p class="say-text" data-scrub data-i18n="say.text">Obres el mòbil més de cent vegades al dia. La majoria, sense decidir-ho. ScrollOff et torna aquell segon per triar.</p>
 </section>
 
-<section class="about" id="david" aria-labelledby="about-title">
- <img class="portrait" src="img/david.webp" width="960" height="1280" loading="lazy" decoding="async" data-i18n-attr="alt:about.photoAlt" alt="David, creador de ScrollOff, tapant-se la cara amb la mà">
- <div class="about-copy"><h2 data-i18n="about.h" id="about-title" class="h2" data-split>Qui hi ha al darrere.</h2><p data-i18n="about.p" >Soc en David, estudiant i creador de ScrollOff. Estic construint una app per ajudar-nos a decidir quan volem fer servir el mòbil.</p><p class="about-signature">David</p></div>
+<!-- 3. La cuenta: el número sube con el scroll hasta 76 días -->
+<section class="lost" id="cuenta" aria-labelledby="lost-title">
+  <div class="lost-pin">
+    <p class="kicker" data-i18n="lost.k">Haz la cuenta</p>
+    <h2 id="lost-title" class="lost-h" data-i18n="lost.h">5 horas al día.</h2>
+    <div class="lost-ring" data-lost-ring>
+      <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle class="lr-bg" cx="100" cy="100" r="90"/><circle class="lr-arc" cx="100" cy="100" r="90" pathLength="1"/></svg>
+      <p class="lost-n"><b data-lost-n>76</b><span data-i18n="lost.u">días</span></p>
+    </div>
+    <p class="lost-p" data-i18n="lost.p">Cada año, mirando una pantalla. Y casi ninguno lo decidiste tú.</p>
+  </div>
 </section>
 
-<section class="cta final-download" id="prova" aria-labelledby="cta-title">
- <div class="cta-copy"><h2 data-i18n="close.h" id="cta-title" class="cta-title" data-split>Disponible a l’App Store.</h2><p data-i18n="close.p" >Recupera el teu temps amb ScrollOff. Ja a l’iPhone; Android, molt aviat.</p><a class="btn cta-download" href="https://apps.apple.com/es/app/scrolloff/id6831765655" data-i18n="hero.cta">Descarrega a l’iPhone</a></div>
- <figure class="closing-phone phone"><img src="img/app-inicio.webp" width="900" height="1952" alt="Inici amb anell de productivitat i calendari" data-i18n-alt="alt.inicio.iphone" loading="lazy"></figure>
- <div class="android-signup">  <form class="dialog" data-ui data-reveal data-join novalidate>
+<!-- 4. Les dades: una línia vertical que acompanya el scroll -->
+<section class="data" aria-labelledby="data-title">
+  <div class="data-wrap">
+    <div class="data-head">
+      <p class="kicker" data-i18n="data.k">Les dades</p>
+      <h2 id="data-title" class="h2" data-split data-i18n="data.h">No et passa només a tu.</h2>
+    </div>
+    <ol class="timeline" data-timeline>
+      <li class="tl"><i class="tl-dot" aria-hidden="true"></i><p class="stat-n" data-count data-i18n="data.1n">1 de cada 3</p><p class="stat-t" data-i18n="data.1t">adolescents a Espanya fa un ús problemàtic d’internet i de les xarxes.</p><a class="stat-s" href="https://www.unicef.es/publicacion/impacto-de-la-tecnologia-en-la-adolescencia" data-i18n="data.1s">UNICEF Espanya, 2021</a></li>
+      <li class="tl"><i class="tl-dot" aria-hidden="true"></i><p class="stat-n" data-count data-i18n="data.2n">+100</p><p class="stat-t" data-i18n="data.2t">vegades al dia mira el mòbil un adolescent, de mitjana.</p><a class="stat-s" href="https://www.commonsensemedia.org/press-releases/teens-are-bombarded-with-hundreds-of-notifications-a-day" data-i18n="data.2s">Common Sense Media, 2023</a></li>
+      <li class="tl"><i class="tl-dot" aria-hidden="true"></i><p class="stat-n" data-count data-i18n="data.3n">237</p><p class="stat-t" data-i18n="data.3t">notificacions al dia o més rep la meitat dels joves.</p><a class="stat-s" href="https://www.commonsensemedia.org/press-releases/teens-are-bombarded-with-hundreds-of-notifications-a-day" data-i18n="data.3s">Common Sense Media, 2023</a></li>
+      <li class="tl"><i class="tl-dot" aria-hidden="true"></i><p class="stat-n" data-count data-i18n="data.4n">+2/3</p><p class="stat-t" data-i18n="data.4t">dels joves diuen que, a vegades o sovint, els costa deixar el mòbil.</p><a class="stat-s" href="https://www.commonsensemedia.org/press-releases/teens-are-bombarded-with-hundreds-of-notifications-a-day" data-i18n="data.4s">Common Sense Media, 2023</a></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 5. Funcions: un bloc per cada cosa que fa l'app, amb captures reals -->
+<section class="how" id="com-funciona" aria-labelledby="how-title">
+  <div class="how-head">
+    <p class="kicker" data-i18n="how.k">Tot el que fa</p>
+    <h2 id="how-title" class="h2" data-split data-i18n="how.h">Funcions de scrolloff</h2>
+  </div>
+  <div class="fx" data-fx-root>
+      <ul class="fx-list">
+        <li class="fx-row open">
+          <button type="button" class="fx-item" id="fx-b1" aria-expanded="true" aria-controls="fx-p1" data-fx="0">
+            <span class="fn-n">01</span><span class="fx-t" data-i18n="fn.1">Inici</span>
+          </button>
+          <div class="fx-body" id="fx-p1" role="region" aria-labelledby="fx-b1"><div><p class="fx-d" data-i18n="how.1t"></p></div></div>
+        </li>
+        <li class="fx-row">
+          <button type="button" class="fx-item" id="fx-b2" aria-expanded="false" aria-controls="fx-p2" data-fx="1">
+            <span class="fn-n">02</span><span class="fx-t" data-i18n="fn.2">Mode Focus</span>
+          </button>
+          <div class="fx-body" id="fx-p2" role="region" aria-labelledby="fx-b2"><div><p class="fx-d" data-i18n="how.2t"></p></div></div>
+        </li>
+        <li class="fx-row">
+          <button type="button" class="fx-item" id="fx-b3" aria-expanded="false" aria-controls="fx-p3" data-fx="2">
+            <span class="fn-n">03</span><span class="fx-t" data-i18n="fn.3">Xcapes</span>
+          </button>
+          <div class="fx-body" id="fx-p3" role="region" aria-labelledby="fx-b3"><div><p class="fx-d" data-i18n="how.3t"></p></div></div>
+        </li>
+        <li class="fx-row">
+          <button type="button" class="fx-item" id="fx-b4" aria-expanded="false" aria-controls="fx-p4" data-fx="3">
+            <span class="fn-n">04</span><span class="fx-t" data-i18n="fn.4">Rutines i reptes</span>
+          </button>
+          <div class="fx-body" id="fx-p4" role="region" aria-labelledby="fx-b4"><div><p class="fx-d" data-i18n="how.4t"></p></div></div>
+        </li>
+      </ul>
+      <div class="fx-stage"><div class="phone fx-phone"><div class="phone-screen"><div class="island" aria-hidden="true"></div>
+          <img class="real-shot on" data-fxv="0" src="assets/img/ip-inicio.webp" width="760" height="1648" alt="Pantalla d’inici de ScrollOff" data-i18n-alt="alt.inicio.iphone">
+          <img class="real-shot" data-fxv="1" src="assets/img/ip-focus.webp" width="760" height="1648" alt="Mode Focus de ScrollOff" data-i18n-alt="alt.focus.iphone" loading="lazy">
+          <video class="real-video" data-fxv="2" src="media/xcapes.mp4" poster="media/xcapes.webp" width="768" height="1664" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+          <img class="real-shot" data-fxv="3" src="assets/img/ip-rutinas.webp" width="760" height="1648" alt="Rutines de ScrollOff" data-i18n-alt="alt.rutinas.iphone" loading="lazy">
+      </div></div></div>
+    </div>
+</section>
+
+<!-- 8. Per a què és el temps que recuperes: paraules gegants en moviment -->
+<section class="outside" aria-labelledby="out-title">
+  <div class="out-head">
+    <p class="kicker" data-i18n="out.k">El que recuperes</p>
+    <h2 id="out-title" class="h2" data-split data-i18n="out.h">Recupera’l per a això.</h2>
+  </div>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-row" data-marquee="0"></div>
+    <div class="marquee-row ghost" data-marquee="1"></div>
+  </div>
+</section>
+
+<section class="me" aria-labelledby="me-title">
+  <div class="me-grid">
+    <figure class="me-photo" data-me-photo><img src="img/david.webp" width="960" height="1280" loading="lazy" decoding="async" data-i18n-alt="me.alt" alt="David, creador de ScrollOff"></figure>
+    <div class="me-copy">
+      <p class="kicker" data-i18n="me.k">Quién está detrás</p>
+      <h2 id="me-title" class="h2" data-split data-i18n="me.h">Hola, soy David.</h2>
+      <p data-reveal data-i18n="me.p">Soy estudiante y creé ScrollOff porque yo también perdía horas sin darme cuenta. Quería una app que no te prohíba nada: solo que te dé un segundo para decidir.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="prova" aria-labelledby="cta-title">
+  <div class="cta-copy">
+    <h2 id="cta-title" class="cta-title"><span data-split data-i18n="cta.h1">Recupera el</span><br><span data-split data-i18n="cta.h2">teu temps.</span></h2>
+    <p data-reveal data-i18n="cta.p">ScrollOff ja és a l’iPhone. Android arribarà molt aviat.</p>
+    <a class="btn cta-download" href="https://apps.apple.com/es/app/scrolloff/id6831765655" data-i18n="hero.cta">Descarrega a l’iPhone</a>
+  </div>
+  <form class="dialog" data-ui data-reveal data-join novalidate>
     <div class="dialog-body" data-join-body>
       <p class="dialog-title" data-i18n="dlg.title">Android, molt aviat</p>
       <p class="platform-note" data-i18n="dlg.platform">T’avisem quan arribi a Android.</p>
@@ -141,14 +205,15 @@
       <p class="dialog-title" data-i18n="form.ok">Fet! Ja ho tenim.</p>
       <p data-join-ok-sub></p>
     </div>
-  </form></div>
+  </form>
 </section>
+
 </main>
 
 <footer class="foot-min">
-  <p class="foot-big"><b>scro</b><i>ll</i>off</p>
+  <p class="foot-big" aria-label="scrolloff"><span aria-hidden="true"><b>scro</b><i>ll</i>off</span></p>
   <div class="foot-row">
-    <nav aria-label="Peu" data-i18n-attr="aria-label:foot.label">
+    <nav aria-label="Peu">
       <a href="privacitat.html" data-i18n="foot.privacy">Política de privacitat</a>
       <span>danielmeller@gmail.com</span>
       <span>david.meller.e@gmail.com</span>
@@ -157,8 +222,9 @@
   </div>
 </footer>
 
-<script src="assets/vendor/gsap.min.js" defer></script>
-<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
 <script src="i18n.js" defer></script>
 <script src="app.js" defer></script>
 <aside class="install-invite" data-install-invite hidden aria-label="ScrollOff per a iPhone" data-i18n-attr="aria-label:install.title">

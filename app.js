@@ -9,6 +9,19 @@
   const motion = !reduce && !!(window.gsap && window.ScrollTrigger);
   document.documentElement.classList.remove('no-js');
 
+  // ---------- El logo es forma dins del hero (CSS, 4 s). No es pot saltar: la pàgina queda quieta fins que acaba ----------
+  let introOn = document.documentElement.classList.contains('has-intro');
+  const afterIntro = [];
+  const whenIntroEnds = (fn) => (introOn ? afterIntro.push(fn) : fn());
+  if (introOn) {
+    setTimeout(() => {
+      introOn = false;
+      clearTimeout(window.__introEnd);
+      document.documentElement.classList.remove('has-intro');
+      afterIntro.splice(0).forEach((fn) => fn());
+    }, 4600);
+  }
+
   // ---------- Idioma ----------
   const LANGS = ['ca', 'es', 'en'];
   function pickLang() {
@@ -36,9 +49,6 @@
 
   function applyLang() {
     document.documentElement.lang = lang;
-    const publicUrl = `https://scrolloff-app.github.io/?lang=${lang}`;
-    $('link[rel="canonical"]').href = publicUrl;
-    $('meta[property="og:url"]').content = publicUrl;
     $$('[data-i18n]').forEach((el) => {
       const v = t(el.dataset.i18n);
       if (typeof v === 'string') el.textContent = v;
@@ -60,31 +70,43 @@
   }
   $$('[data-lang]').forEach((b) => b.addEventListener('click', () => {
     if (b.dataset.lang === lang) return;
-    const anchor = $$('main > section, footer').find((el) => el.getBoundingClientRect().bottom > 120);
-    const anchorTop = anchor?.getBoundingClientRect().top;
     lang = b.dataset.lang;
     try { localStorage.setItem('scrolloff.lang', lang); } catch (_) {}
-    const next = new URL(location.href);
-    next.searchParams.set('lang', lang);
-    history.replaceState(null, '', next);
     applyLang();
-    if (motion) ScrollTrigger.refresh();
-    if (anchor && anchorTop !== undefined) {
-      const shift = anchor.getBoundingClientRect().top - anchorTop;
-      if (Math.abs(shift) > 1) window.scrollBy({ top: shift, behavior: 'instant' });
-    }
+    if (motion) { buildScrub(); ScrollTrigger.refresh(); }
   }));
 
   // iPhone invitation is shown once on this device. If storage is blocked, stay quiet.
   const invitation = $('[data-install-invite]');
   $('[data-install-dismiss]')?.addEventListener('click', () => { invitation.hidden = true; });
-  requestAnimationFrame(() => {
+  whenIntroEnds(() => {
     if (!invitation || !/iPhone/i.test(navigator.userAgent) || navigator.standalone || matchMedia('(display-mode: standalone)').matches) return;
     try {
       if (localStorage.getItem('scrolloff.install.seen')) return;
       localStorage.setItem('scrolloff.install.seen', '1');
     } catch (_) { return; }
     invitation.hidden = false;
+  });
+
+  // ---------- Vídeos reals de l'app: s'ajusten sols quan es veuen ----------
+  $$('video[data-video="loop"]').forEach((v) => {
+    v.muted = true;
+    if (reduce) { v.pause(); return; }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }), { threshold: 0.25 }).observe(v);
+    } else v.play().catch(() => {});
+  });
+
+  // ---------- Paraules en moviment ----------
+  const rows = $$('[data-marquee]');
+  onLang(() => {
+    const words = t('out.words');
+    rows.forEach((r, i) => {
+      const list = i ? [...words].reverse() : words;
+      const chunk = list.map((w) => `<span>${esc(w)}</span>`).join('');
+      r.innerHTML = chunk + chunk; // dues còpies: quan una surt, l'altra entra
+      r._x = i ? -r.scrollWidth / 2 : 0;
+    });
   });
 
   // ---------- Formulari: s'envia de veritat (Supabase), sense dependre del correu ----------
@@ -121,77 +143,177 @@
     }
   });
 
-
-  // The intro animates only the mark. Content and download stay available.
-  const intro = $('[data-logo-intro]'), skipIntro = $('[data-intro-skip]');
-  const endIntro = () => { intro.classList.add('intro-complete'); skipIntro.hidden = true; };
-  if (reduce) endIntro();
-  else {
-    skipIntro.hidden = false;
-    skipIntro.addEventListener('click', endIntro);
-    addEventListener('keydown', (event) => { if (event.key === 'Escape') endIntro(); });
-    addEventListener('scroll', endIntro, { once: true, passive: true });
-    setTimeout(endIntro, 1200);
-  }
-
-  // Native sticky positioning; the nearest visible feature selects the real screenshot.
-  const steps = $$('[data-feature]'), shots = $$('[data-feature-shot]');
-  const wide = matchMedia('(min-width: 601px)');
-  let selected = -1;
-  function selectFeature(index) {
-    if (index === selected) return;
-    selected = index;
-    steps.forEach((step, i) => step.classList.toggle('is-current', i === index));
-    shots.forEach((shot, i) => {
-      shot.hidden = i !== index;
-      shot.classList.toggle('on', i === index);
-      if (i === index) shot.loading = 'eager';
+  // ---------- Funcions: títols en llista; en clicar-ne un s'obre el detall i el seu vídeo ----------
+  const fxRows = $$('.fx-row'), fxMedia = $$('[data-fxv]'), fxStage = $('.fx-stage');
+  let fxVisible = false;
+  function fxSelect(i) {
+    fxRows.forEach((r, k) => { r.classList.toggle('open', k === i); $('.fx-item', r).setAttribute('aria-expanded', String(k === i)); });
+    fxMedia.forEach((v, k) => {
+      v.classList.toggle('on', k === i);
+      if (!(v instanceof HTMLVideoElement)) return;
+      if (k === i) { v.currentTime = 0; if (fxVisible && !reduce) v.play().catch(() => {}); } else v.pause();
     });
-    if (motion && wide.matches) gsap.fromTo(shots[index], { opacity: .7, y: 8 }, { opacity: 1, y: 0, duration: .45, ease: 'power3.out', overwrite: true });
+    if (motion) setTimeout(() => ScrollTrigger.refresh(), 650);
   }
-  steps.forEach((step, index) => step.addEventListener('focusin', () => selectFeature(index)));
-  const top = $('[data-top]'), track = $('[data-story-track]'), dot = $('[data-story-dot]');
-  function updateScroll() {
-    top.classList.toggle('scrolled', scrollY > 30);
-    if (wide.matches) {
-      const target = innerHeight * .52;
-      const closest = steps.reduce((best, step, index) => {
-        const rect = step.getBoundingClientRect();
-        const distance = Math.abs(rect.top + rect.height / 2 - target);
-        return distance < best.distance ? {index, distance} : best;
-      }, {index: 0, distance: Infinity});
-      selectFeature(closest.index);
-    }
-    const rect = track.getBoundingClientRect();
-    const travel = Math.max(0, track.querySelector('.story-rail').clientHeight - dot.offsetHeight);
-    const progress = Math.min(1, Math.max(0, (innerHeight * .6 - rect.top) / rect.height));
-    dot.style.transform = 'translateY(' + (progress * travel).toFixed(1) + 'px)';
-    const max = document.documentElement.scrollHeight - innerHeight;
-    $('[data-progress]').style.transform = 'scaleX(' + (max > 0 ? Math.min(1, scrollY / max) : 0) + ')';
+  $$('.fx-item').forEach((b) => b.addEventListener('click', () => { if (!b.closest('.fx-row').classList.contains('open')) fxSelect(Number(b.dataset.fx)); }));
+  if (fxStage && 'IntersectionObserver' in window) {
+    new IntersectionObserver((es) => es.forEach((e) => {
+      fxVisible = e.isIntersecting;
+      const v = $('[data-fxv].on');
+      if (v && !reduce && v instanceof HTMLVideoElement) { if (fxVisible) v.play().catch(() => {}); else v.pause(); }
+    }), { threshold: 0.25 }).observe(fxStage);
   }
-  let scrollQueued = false;
-  const queueScroll = () => {
-    if (scrollQueued) return;
-    scrollQueued = true;
-    requestAnimationFrame(() => { scrollQueued = false; updateScroll(); });
+
+  // Mentre es forma, el logo està al centre de la pantalla; quan surt el text, puja al seu lloc.
+  const mark = $('.hero-mark'), heroCopy = $('[data-hero-copy]');
+  const setShift = () => {
+    if (!mark || !heroCopy) return;
+    mark.style.setProperty('--shift', Math.max(0, (heroCopy.offsetHeight - parseFloat(getComputedStyle(mark).height)) / 2) + 'px');
   };
-  addEventListener('scroll', queueScroll, {passive: true});
-  addEventListener('resize', queueScroll, {passive: true});
-  onLang(queueScroll);
-  applyLang();
-  selectFeature(0);
-  updateScroll();
+  listeners.push(setShift);
+  addEventListener('resize', setShift);
+  document.fonts && document.fonts.ready.then(setShift);
 
-  if (motion) {
-    gsap.registerPlugin(ScrollTrigger);
-    // Product fragments move slightly as the first screen leaves, never covering the text.
-    gsap.to('[data-hero-pieces]', { y: -20, ease: 'none', scrollTrigger: {trigger: '.hero', start: 'top top', end: 'bottom top', scrub: .5} });
-    $$('[data-split]').forEach((el) => {
-      gsap.from($$('.wi', el), { y: 16, duration: .65, ease: 'power3.out', stagger: .06, scrollTrigger: { trigger: el, start: 'top 96%', once: true } });
-    });
-    $$('.feature-copy > p, .usage-detail, .story-chapter, .portrait-placeholder, .about-copy > p, .closing-phone').forEach((el) => {
-      gsap.from(el, { y: 20, duration: .7, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 96%', once: true } });
-    });
-    document.fonts.ready.then(() => { ScrollTrigger.refresh(); queueScroll(); });
+  applyLang();
+
+  // ====================================================================
+  //  Moviment (només si GSAP ha carregat i el visitant no demana menys moviment)
+  // ====================================================================
+  const top = $('[data-top]');
+  addEventListener('scroll', () => top.classList.toggle('scrolled', scrollY > 30), { passive: true });
+
+  if (!motion) {
+    $$('.tl').forEach((li) => li.classList.add('on'));
+    $('[data-timeline]').style.setProperty('--p', '1');
+    return;
   }
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Scroll suau (Lenis), sincronitzat amb ScrollTrigger
+  let lenis = null;
+  if (window.Lenis) {
+    lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((time) => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+    document.documentElement.classList.add('lenis');
+    if (introOn) { lenis.stop(); whenIntroEnds(() => lenis.start()); }
+  }
+  $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+    const id = a.getAttribute('href');
+    const target = id.length > 1 ? $(id) : null;
+    if (!target || !lenis) return;
+    e.preventDefault();
+    lenis.scrollTo(target, { offset: -70, duration: 1.4 });
+  }));
+
+  // Barra de progrés
+  gsap.to('[data-progress]', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
+
+  // --- 1. Hero: l'entrada és CSS (logo + titular); en fer scroll, el text puja i es difumina ---
+  gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.6 } })
+    .to('[data-hero-copy]', { yPercent: -25, opacity: 0, filter: 'blur(10px)', ease: 'none' }, 0);
+
+  // --- 2. La frase s'il·lumina paraula a paraula (secció fixada) ---
+  // Un sol ScrollTrigger fix per a tota la vida de la pàgina: si es tornés a crear en
+  // canviar d'idioma, les seccions fixades de després calcularien malament on comencen
+  // i es trepitjarien. En canviar d'idioma només es tornen a agafar les paraules.
+  let sayWords = [];
+  const sayTarget = { p: 0 };
+  const paintSay = () => {
+    const n = sayWords.length;
+    sayWords.forEach((w, i) => { w.style.opacity = String(0.12 + 0.88 * Math.min(1, Math.max(0, sayTarget.p * (n + 2) - i))); });
+  };
+  function buildScrub() { sayWords = $$('.say-text .wi'); paintSay(); }
+  buildScrub();
+  ScrollTrigger.create({
+    trigger: '.say', start: 'top top', end: '+=150%', pin: true,
+    onUpdate: (self) => gsap.to(sayTarget, { p: self.progress, duration: 0.5, ease: 'power2.out', overwrite: true, onUpdate: paintSay }),
+  });
+
+  // --- La cuenta: el anillo y el número suben hasta 76 días mientras haces scroll (sección fijada) ---
+  const lostEl = $('.lost'), lostN = $('[data-lost-n]');
+  if (lostEl) {
+    const paintLost = (p) => { lostEl.style.setProperty('--p', p.toFixed(4)); lostN.textContent = String(Math.round(p * 76)); };
+    paintLost(0);
+    ScrollTrigger.create({ trigger: lostEl, start: 'top top', end: '+=140%', pin: true, scrub: 0.5, onUpdate: (self) => paintLost(self.progress) });
+  }
+
+  // --- Brillo dorado que sigue al cursor en el hero ---
+  const heroEl = $('.hero');
+  if (fine && heroEl) heroEl.addEventListener('pointermove', (e) => {
+    const r = heroEl.getBoundingClientRect();
+    heroEl.style.setProperty('--mx', (e.clientX - r.left) + 'px'); heroEl.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+
+  // --- El móvil de Funciones se inclina hacia el cursor ---
+  const stageEl = $('.fx-stage'), phoneEl = $('.fx-stage .phone');
+  if (fine && stageEl && phoneEl) {
+    const rx = gsap.quickTo(phoneEl, 'rotationX', { duration: 0.7, ease: 'power3.out' }), ry = gsap.quickTo(phoneEl, 'rotationY', { duration: 0.7, ease: 'power3.out' });
+    stageEl.addEventListener('pointermove', (e) => { const r = stageEl.getBoundingClientRect(); ry(((e.clientX - r.left) / r.width - 0.5) * 22); rx(-((e.clientY - r.top) / r.height - 0.5) * 16); });
+    stageEl.addEventListener('pointerleave', () => { rx(0); ry(0); });
+  }
+
+  // --- Foto: se descubre desde abajo al llegar ---
+  const mePhoto = $('[data-me-photo]');
+  if (mePhoto) {
+    gsap.fromTo(mePhoto, { clipPath: 'inset(100% 0% 0% 0% round 32px)' }, { clipPath: 'inset(0% 0% 0% 0% round 32px)', duration: 1.5, ease: 'expo.out', scrollTrigger: { trigger: mePhoto, start: 'top 85%' } });
+    gsap.fromTo($('img', mePhoto), { scale: 1.25 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: mePhoto, start: 'top bottom', end: 'bottom 30%', scrub: true } });
+  }
+
+  // --- Titulars de secció: les paraules pugen quan arriben ---
+  $$('section [data-split]').forEach((el) => {
+    if (el.closest('.hero')) return;
+    gsap.from($$('.wi', el), { yPercent: 115, duration: 1.1, ease: 'expo.out', stagger: 0.06, scrollTrigger: { trigger: el, start: 'top 88%' } });
+  });
+  // --- Entrades genèriques ---
+  const reveals = $$('[data-reveal]');
+  gsap.set(reveals, { y: 50, opacity: 0 });
+  ScrollTrigger.batch(reveals, { start: 'top 90%', onEnter: (b) => gsap.to(b, { y: 0, opacity: 1, duration: 1.1, ease: 'expo.out', stagger: 0.08 }) });
+
+  // --- 3. Dades: la línia s'omple mentre baixes i cada cercle s'encén amb la seva dada ---
+  const tlEl = $('[data-timeline]'), dots = $$('.tl', tlEl);
+  const lineState = { progress: 0 };
+  const paintTimeline = () => {
+    tlEl.style.setProperty('--p', lineState.progress.toFixed(4));
+    const length = tlEl.offsetHeight;
+    dots.forEach((li) => {
+      const marker = $('.tl-dot', li);
+      const dotPosition = (li.offsetTop + marker.offsetTop + marker.offsetHeight / 2) / length;
+      const on = lineState.progress >= dotPosition;
+      const reveal = Math.min(1, Math.max(0, (lineState.progress - dotPosition) * length / 100));
+      li.style.setProperty('--reveal', reveal.toFixed(3));
+      li.classList.toggle('on', on);
+    });
+  };
+  gsap.to(lineState, { progress: 1, ease: 'none', onUpdate: paintTimeline,
+    scrollTrigger: { trigger: tlEl, start: 'top 72%', end: 'bottom 72%', scrub: 0.45,
+      invalidateOnRefresh: true, onRefresh: paintTimeline } });
+
+  // --- 5. Paraules en moviment: més ràpid com més ràpid fas scroll ---
+  let vel = 0;
+  ScrollTrigger.create({ onUpdate: (self) => { vel = self.getVelocity(); } });
+  gsap.ticker.add((_, dt) => {
+    vel *= 0.92;
+    const boost = 1 + Math.min(8, Math.abs(vel) / 400);
+    rows.forEach((r, i) => {
+      const half = r.scrollWidth / 2;
+      if (!half) return;
+      r._x = (r._x || 0) + (i ? 1 : -1) * 0.9 * boost * (dt / 16.7);
+      if (r._x <= -half) r._x += half;
+      if (r._x > 0) r._x -= half;
+      r.style.transform = `translate3d(${r._x.toFixed(1)}px,0,0)`;
+    });
+  });
+
+  // Botons magnètics
+  if (fine) $$('[data-magnetic]').forEach((b) => {
+    const qx = gsap.quickTo(b, 'x', { duration: 0.5, ease: 'power3.out' }), qy = gsap.quickTo(b, 'y', { duration: 0.5, ease: 'power3.out' });
+    b.addEventListener('pointermove', (e) => { const r = b.getBoundingClientRect(); qx((e.clientX - r.left - r.width / 2) * 0.3); qy((e.clientY - r.top - r.height / 2) * 0.4); });
+    b.addEventListener('pointerleave', () => { qx(0); qy(0); });
+  });
+
+  // Quan carreguen les lletres, les mides canvien: recalcula
+  document.fonts && document.fonts.ready.then(() => ScrollTrigger.refresh());
 })();
