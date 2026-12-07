@@ -112,7 +112,7 @@ button { cursor: pointer; }
 .story-equation .equation-arrow { font-size: var(--subheading); }
 .story-chapter .story-math { font-size: var(--small); color: var(--muted); }
 .about { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.15fr); gap: clamp(40px,8vw,120px); align-items: center; }
-.portrait { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: 80% center; background: var(--surface); }
+.portrait { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: center; background: var(--surface); }
 .about-copy > p { max-width: 43ch; margin-top: 24px; }
 .about-copy .about-signature { color: var(--accent); font-size: var(--subheading); font-weight: 600; }
 .cta { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.8fr); align-items: center; gap: 64px; padding: 64px var(--margin); margin-top: var(--gap-section); background: var(--surface); }
@@ -208,7 +208,7 @@ button { cursor: pointer; }
  .story-track { padding-left: 30px; }
  .story-chapter { padding-bottom: 48px; }
  .story-equation { font-size: var(--heading); gap: 12px; }
- .portrait { max-height: 460px; }
+ .portrait { max-height: none; }
  .about-copy { grid-row: 1; }
  .cta { grid-template-columns: minmax(0,1fr); padding-block: 48px; gap: 40px; overflow: clip; }
  .cta-title { max-width: 16ch; }
