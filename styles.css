@@ -777,3 +777,8 @@ body::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-in
 /* Móvil de Funciones: más profundidad y brillo de cristal, como un mockup real */
 .fx-phone { box-shadow: -50px 70px 90px -30px rgba(0,0,0,.85), 30px 20px 60px -30px rgba(224,172,38,.12), inset 0 0 0 1.5px #3A3A3F; }
 .fx-phone::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(115deg, rgba(255,255,255,.1) 0%, transparent 28%, transparent 70%, rgba(255,255,255,.05) 100%); }
+
+/* Cuenta: dorado → verde → rojo según avanza, como el anillo de la app */
+.lost { --c: #E0AC26; }
+.lr-arc { stroke: var(--c); filter: drop-shadow(0 0 14px var(--c)); }
+.lost-n b { font-size: clamp(60px, 10vw, 168px); background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--c); }

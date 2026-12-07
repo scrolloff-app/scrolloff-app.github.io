@@ -236,7 +236,8 @@
   // --- La cuenta: el anillo y el número suben hasta 76 días mientras haces scroll (sección fijada) ---
   const lostEl = $('.lost'), lostN = $('[data-lost-n]');
   if (lostEl) {
-    const paintLost = (p) => { lostEl.style.setProperty('--p', p.toFixed(4)); lostN.textContent = String(Math.round(p * 76)); };
+    const lostCol = gsap.utils.interpolate(['#E0AC26', '#3DBE7A', '#E5484D']);
+    const paintLost = (p) => { lostEl.style.setProperty('--p', p.toFixed(4)); lostEl.style.setProperty('--c', lostCol(p)); lostN.textContent = String(Math.round(p * 76)); };
     paintLost(0);
     ScrollTrigger.create({ trigger: lostEl, start: 'top top', end: '+=140%', pin: true, scrub: 0.5, onUpdate: (self) => paintLost(self.progress) });
   }
